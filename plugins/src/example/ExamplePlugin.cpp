@@ -2,6 +2,12 @@
 
 #include <spdlog/spdlog.h>
 
+ExamplePlugin::ExamplePlugin()
+: mText("This is a test")
+{
+
+}
+
 void ExamplePlugin::initialize()
 {
     spdlog::info("ExamplePlugin initialized");

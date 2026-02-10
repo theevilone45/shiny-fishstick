@@ -10,5 +10,9 @@ set (EXTERNAL_LIBS
     HotReload
 )
 
-add_binary(${PROJECT_NAME} ${SRC_FILES} ${CMAKE_CURRENT_LIST_DIR}/../include ${EXTERNAL_LIBS})
+add_binary(${PROJECT_NAME}
+    SOURCES ${SRC_FILES}
+    INCLUDES ${CMAKE_CURRENT_LIST_DIR}/../include
+    DEPS ${EXTERNAL_LIBS}
+)
 

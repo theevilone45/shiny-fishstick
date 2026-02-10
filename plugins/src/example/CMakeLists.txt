@@ -1,3 +1,3 @@
 add_plugin(ExamplePlugin
-    ExamplePlugin.cpp
+    SOURCES ExamplePlugin.cpp
 )

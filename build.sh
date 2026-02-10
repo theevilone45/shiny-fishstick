@@ -1,2 +1,13 @@
 #!/bin/bash
-cmake -B build && cmake --build build && cmake --install build --prefix install
+
+set -euo pipefail
+
+cmake -B build
+
+if [ "$#" -gt 0 ]; then
+	cmake --build build --target "$@"
+else
+	cmake --build build
+fi
+
+cmake --install build --prefix install
