@@ -1,0 +1,13 @@
+{
+    "app": {
+        "name": "CppProjectTemplate",
+        "version": "1.0.0",
+        "logLevel": "info"
+    },
+    "paths": {
+        "resourcesDir": "./resources",
+        "logDir": "./logs",
+        "pluginsDir": "./plugins",
+        "scriptsDir": "./scripts"
+    }
+}

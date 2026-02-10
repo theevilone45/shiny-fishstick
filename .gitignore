@@ -1,0 +1,6 @@
+/.cache/
+/.direnv/
+/.vscode/
+/build/
+/install/
+flake.lock
