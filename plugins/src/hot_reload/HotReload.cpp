@@ -2,6 +2,7 @@
 
 #include <dlfcn.h>
 
+#include <chrono>
 #include <cstring>
 #include <filesystem>
 #include <optional>
@@ -26,10 +27,16 @@ std::optional<PluginHandle> loadPlugin(const std::filesystem::path &path)
         return std::nullopt;
     }
 
-    handle.so = dlopen(path.c_str(), RTLD_NOW);
+    // Copy to a unique temp file so dlopen always loads fresh code
+    auto tempPath = std::filesystem::temp_directory_path() / (path.stem().string() + "_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()) + ".so");
+    std::filesystem::copy_file(path, tempPath, std::filesystem::copy_options::overwrite_existing);
+    handle.loadedPath = tempPath;
+
+    handle.so = dlopen(tempPath.c_str(), RTLD_NOW);
     if (!handle.so)
     {
         spdlog::error("could not load plugin: {}", path.c_str());
+        std::filesystem::remove(tempPath);
         return std::nullopt;
     }
     auto abi = (const char *(*)())dlsym(handle.so, cGetPluginFnName);
@@ -66,6 +73,10 @@ void unloadPlugin(PluginHandle &handle)
     if (handle.so)
     {
         dlclose(handle.so);
+    }
+    if (!handle.loadedPath.empty())
+    {
+        std::filesystem::remove(handle.loadedPath);
     }
     handle = {};
 }

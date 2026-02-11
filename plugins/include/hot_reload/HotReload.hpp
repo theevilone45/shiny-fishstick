@@ -16,6 +16,7 @@ class PluginHandle
 
     void *so = nullptr;
     PluginBase *instance = nullptr;
+    std::filesystem::path loadedPath;
 
     CreateFn create = nullptr;
     DestroyFn destroy = nullptr;

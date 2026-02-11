@@ -2,15 +2,10 @@
 
 #include <spdlog/spdlog.h>
 
-ExamplePlugin::ExamplePlugin()
-: mText("This is a test")
-{
-
-}
-
 void ExamplePlugin::initialize()
 {
     spdlog::info("ExamplePlugin initialized");
+    mData.name = "EXAMPLE";
 }
 
 void ExamplePlugin::update()
@@ -21,6 +16,11 @@ void ExamplePlugin::update()
 void ExamplePlugin::shutdown()
 {
     spdlog::info("ExamplePlugin shutdown");
+}
+
+void* ExamplePlugin::data()
+{
+    return &mData;
 }
 
 PLUGIN_EXPORT(ExamplePlugin, "1.0.0")
