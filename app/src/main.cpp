@@ -4,6 +4,7 @@
 #include <spdlog/spdlog.h>
 #include <raylib.h>
 
+#include <filesystem>
 
 int main()
 {
