@@ -5,7 +5,7 @@
 void ExamplePlugin::initialize()
 {
     spdlog::info("ExamplePlugin initialized");
-    mData.name = "EXAMPLE";
+    mData.name = "EXAMPLE543254324532";
 }
 
 void ExamplePlugin::update()

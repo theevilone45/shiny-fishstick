@@ -6,11 +6,11 @@ Add a shared library plugin with standard dependencies.
 
 .. code-block:: cmake
 
-  add_plugin(<name>
-    SOURCES <src...>
-    INCLUDES <include...>
-    DEPS <libs...>
-  )
+    add_plugin(<name>
+        SOURCES <src...>
+        INCLUDES <include...>
+        DEPS <libs...>
+    )
 ]]
 function(add_plugin PLUGIN_NAME)
     cmake_parse_arguments(AP "" "" "SOURCES;INCLUDES;DEPS" ${ARGN})

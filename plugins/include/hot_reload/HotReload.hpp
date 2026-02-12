@@ -1,29 +1,46 @@
 #pragma once
 
+#include <expected>
 #include <filesystem>
-#include <optional>
 
 #include <base/PluginBase.hpp>
 
-class PluginHandle
+enum class PluginLoadErrorId
 {
-  public:
-    PluginBase *get() const;
-
-  private:
-    using CreateFn = PluginBase *(*)();
-    using DestroyFn = void (*)(PluginBase *);
-
-    void *so = nullptr;
-    PluginBase *instance = nullptr;
-    std::filesystem::path loadedPath;
-
-    CreateFn create = nullptr;
-    DestroyFn destroy = nullptr;
-    
-    friend std::optional<PluginHandle> loadPlugin(const std::filesystem::path &path);
-    friend void unloadPlugin(PluginHandle &handle);
+    PLUGIN_NOT_FOUND,
+    MEMFD_CREATE_FAILED,
+    PLUGIN_COPY_FAILED,
+    LSEEK_FAILED,
+    SEAL_FAILED,
+    PLUGIN_LOAD_FAILED,
+    PLUGIN_SYMBOLS_MISSING,
+    PLUGIN_ABI_MISMATCH,
 };
 
-std::optional<PluginHandle> loadPlugin(const std::filesystem::path &path);
-void unloadPlugin(PluginHandle &handle);
+struct PluginLoadError
+{
+    PluginLoadErrorId id;
+    std::string message;
+};
+
+struct PluginHandle
+{
+  public:
+    using CreateFn = PluginBase *(*)();
+    using DestroyFn = void (*)(PluginBase *);
+    using GetPluginAbiFn = const char *(*)();
+
+    std::filesystem::path loadedPath{};
+    int fileDescriptor = -1;
+    void *so = nullptr;
+    PluginBase *instance = nullptr;
+    CreateFn create = nullptr;
+    DestroyFn destroy = nullptr;
+    const char *abiVersion = "";
+    const char *pluginName = "";
+};
+
+using PluginLoadResult = std::expected<PluginHandle, PluginLoadError>;
+
+auto loadPlugin(const std::filesystem::path &path) -> PluginLoadResult;
+auto unloadPlugin(PluginHandle &handle) -> void;

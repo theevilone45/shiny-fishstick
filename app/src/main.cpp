@@ -12,7 +12,7 @@ int main()
     auto plugin = loadPlugin(pluginPath);
     if (!plugin)
     {
-        spdlog::error("failed to load plugin");
+        spdlog::error("Failed to load plugin: {}", plugin.error().message);
     }
 
     const int width = 800;
@@ -25,7 +25,7 @@ int main()
     ExamplePluginData *plgData = nullptr;
     if (plugin)
     {
-        plgData = static_cast<ExamplePluginData *>(plugin->get()->data());
+        plgData = static_cast<ExamplePluginData *>(plugin->instance->data());
     }
 
     while (!WindowShouldClose())
@@ -39,7 +39,7 @@ int main()
             plugin = loadPlugin(pluginPath);
             if (plugin)
             {
-                plgData = static_cast<ExamplePluginData *>(plugin->get()->data());
+                plgData = static_cast<ExamplePluginData *>(plugin->instance->data());
             }
             else
             {

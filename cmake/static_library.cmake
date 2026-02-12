@@ -6,11 +6,11 @@ Add a static library target with include directories and dependencies.
 
 .. code-block:: cmake
 
-  add_static_lib(<name>
-    SOURCES <src...>
-    INCLUDES <include...>
-    DEPS <libs...>
-  )
+    add_static_lib(<name>
+        SOURCES <src...>
+        INCLUDES <include...>
+        DEPS <libs...>
+    )
 ]]
 function(add_static_lib STATIC_LIB)
     cmake_parse_arguments(ASL "" "" "SOURCES;INCLUDES;DEPS" ${ARGN})
