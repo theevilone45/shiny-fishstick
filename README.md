@@ -1,4 +1,4 @@
-# CppProjectTemplate
+# Shiny Fishstick
 
 Modern **C++23** project template built with **CMake 4.1+**, featuring a **plugin architecture** with **hot-reload** support via `dlopen`/`memfd_create` on Linux.
 
